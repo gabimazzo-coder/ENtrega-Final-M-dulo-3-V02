@@ -53,3 +53,4 @@ def extraer_dataset_vinos(guardar_local: bool = True) -> pd.DataFrame:
 if __name__ == "__main__":
     df = extraer_dataset_vinos()
     print(f"Ingesta exitosa: {len(df)} registros obtenidos.")
+    

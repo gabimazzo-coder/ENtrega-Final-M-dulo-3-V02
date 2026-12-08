@@ -15,13 +15,15 @@ def cargar_datos_desde_db(db_path: str = "sqlite:///vinos.db") -> pd.DataFrame:
     return df
 
 def entrenar_modelo(df: pd.DataFrame):
+    if hasattr(df, "to_pandas"): df = df.to_pandas()
     """Entrena y optimiza un pipeline de clasificación con GridSearchCV."""
     # 1. Definición de Features (X) y Target (y)
     # Excluimos id y columnas derivadas directas del target
     features_drop = ["id", "quality", "es_buena_calidad"]
     # Nos aseguramos de eliminar columnas si existen en el DataFrame
     existing_drops = [col for col in features_drop if col in df.columns]
-    X = df.drop(columns=existing_drops)
+    X = df.drop(columns=existing_drops, errors="ignore")
+   
 
     # Codificar variable categórica 'tipo' si no fue numérica
     if "tipo" in X.columns:
@@ -87,3 +89,4 @@ if __name__ == "__main__":
             raise RuntimeError("Por favor, asegúrate de haber ejecutado las celdas de Ingesta, Polars/DuckDB y SQLAlchemy antes de correr esta celda.") from ne
 
     modelo_final = entrenar_modelo(df_db)
+
