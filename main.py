@@ -1,5 +1,5 @@
 # main.py
-from src.ingesta import obtener_datos
+from src.ingesta import extraer_dataset_vinos
 from src.processing import limpiar_datos
 from src.database import guardar_en_db
 from src.train import entrenar_modelo
